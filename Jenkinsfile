@@ -2,7 +2,7 @@ pipeline {
   agent any
   options { timestamps() }
   environment {
-    IMAGE = 'YOURUSER/bank-app:baseline'
+    IMAGE = 'ziad212004/bank-app:baseline'
     PORT  = '3000'
   }
   stages {
