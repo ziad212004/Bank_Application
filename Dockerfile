@@ -2,7 +2,7 @@
 FROM node:14-alpine
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+RUN npm install
 COPY . .
 # VULN-11: runs as root
 EXPOSE 3000
