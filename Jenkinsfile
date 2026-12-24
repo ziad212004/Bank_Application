@@ -21,7 +21,7 @@ pipeline {
     }
     stage('4 SCA') {
       steps {
-        sh 'docker run --rm -v $PWD:/src aquasec/trivy fs --scanners vuln --format json -o /src/sca.json /src || true'
+        sh 'docker run --rm -v $PWD:/src aquasec/trivy fs --timeout 30m --scanners vuln --format json -o /src/sca.json /src || true'
       }
     }
     stage('5 Container Image') {
@@ -29,7 +29,7 @@ pipeline {
     }
     stage('6 Container Scan') {
       steps {
-        sh 'docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v $PWD:/out aquasec/trivy image --format json -o /out/image.json $IMAGE || true'
+       sh 'docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v $PWD:/out aquasec/trivy image --timeout 30m --format json -o /out/image.json $IMAGE || true'
       }
     }
     stage('7 Push to Registry') {
