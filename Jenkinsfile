@@ -42,12 +42,12 @@ pipeline {
     }
     stage('8 Deploy to Test') {
       steps {
-        sh 'docker rm -f test-app || true'
-        sh 'docker rmi $IMAGE || true'
-        sh 'docker pull $IMAGE'
-        sh 'docker run -d --name test-app -p $PORT:3000 $IMAGE'
-        sh 'sleep 30'
-      }
+  sh 'docker rmi $IMAGE || true'
+  sh 'docker pull $IMAGE'
+  sh 'docker rm -f test-app || true'
+  sh 'docker run -d --name test-app -p $PORT:3000 $IMAGE'
+  sh 'sleep 30'
+}
     }
     stage('9 DAST') {
       steps {
@@ -57,7 +57,6 @@ pipeline {
   }
   post {
     always {
-      sh 'docker rm -f test-app || true'
       archiveArtifacts artifacts: '*.json', allowEmptyArchive: true
     }
   }
